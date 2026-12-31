@@ -1,0 +1,38 @@
+/**:
+  ros__parameters:
+    # 设备路径（你这个版本参数名是 video_device）
+    video_device: "/dev/video8"
+
+    # 像素格式（常用：mjpeg / yuyv）
+    pixel_format: "yuyv"
+
+    # 分辨率 & 帧率
+    image_width: 640
+    image_height: 480
+    framerate: 30.0
+
+    # TF frame
+    frame_id: "usb_cam"
+
+    # 相机标定（没有就空）
+    camera_info_url: "package://mei_bringup/config/usb_cam_info.yaml"
+
+    # 可选：相机名字（会影响 camera_info 等）
+    camera_name: "usb_cam"
+
+    # 可选：I/O方式（有些设备用 mmap 更稳）
+    io_method: "mmap"
+
+    # 可选：自动控制（按需打开/关闭）
+    autofocus: true
+    autoexposure: true
+    auto_white_balance: true
+
+    # 可选：手动参数（只有在关闭 auto* 后才建议设置）
+    # exposure: 100
+    # gain: 0
+    # brightness: 0
+    # contrast: 0
+    # saturation: 0
+    # sharpness: 0
+    # white_balance: 4000

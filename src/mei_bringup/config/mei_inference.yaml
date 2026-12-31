@@ -1,0 +1,50 @@
+/mei_inference_node:
+  ros__parameters:
+    #=======================================================================
+    # mei_inference_node parameters
+    #=======================================================================
+
+    # 模型类别：detection / segmentation
+    model_type: segmentation
+
+    # 模型路径
+    # 当前 launch 会把该相对路径拼接到 mei_bringup/models/ 下；
+    # 若直接 ros2 run 加载本文件，也可以改成模型文件的绝对路径。
+    #
+    # OpenVINO 示例：
+    #   detection    : yolo11n_openvino_model/yolo11n.xml
+    #   segmentation : yolo11m-seg_openvino_model/yolo11m-seg.xml
+    # TensorRT 示例：
+    #   detection    : yolo11n-new.engine
+    #   segmentation : yolo11m-seg-new.engine
+    model_path: lyx.engine
+
+    # 对于TensorRT部署来说：是否为Ultralytics的onnx直出模型
+    # 对于OpenVINO部署来说：是否是端到端模型(如YOLO26 end2end 导出模型)
+    is_end2end: false
+
+    # OpenVINO 设备名：CPU / GPU / NPU 等。
+    # TensorRT / trtyolo 编译模式下该参数会被声明，但不会实际用于加载模型。
+    device_name: GPU
+
+    # 模型输入 batch 与输入尺寸
+    batch_size: 1
+    input_width: 640
+    input_height: 480
+
+    # 置信度阈值，用于过滤低置信度结果
+    confidence_threshold: 0.5
+
+    # 相机rgb图像话题
+    # realsense: realsense/color/image_raw
+    # monocular: monocular/image_raw
+    rgb_topic: realsense/color/image_raw
+
+    # 推理结果发布话题名称，一般使用默认值即可
+    inference_topic: inference_results
+
+    # 推理可视化调试图话题，类型：sensor_msgs/msg/CompressedImage，是压缩过的jpg格式图像，方便在ROS2中传输和查看
+    debug_image_topic: inference_debug_image/compressed
+
+    # 是否调用 OpenCV 窗口显示调试图像
+    visualize_debug: true

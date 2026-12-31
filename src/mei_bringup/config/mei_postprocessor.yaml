@@ -1,0 +1,35 @@
+/mei_postprocessor_node:
+  ros__parameters:
+    #=======================================================================
+    # mei_postprocessor_node parameters
+    #=======================================================================
+
+    # 相机类别：realsense / monocular
+    # realsense 模式会同步 RGB 图像、深度图和推理结果；
+    # monocular 模式只同步 RGB 图像和推理结果。
+    camera: realsense
+
+    # 输入图像尺寸，应与相机输出和推理节点输入保持一致
+    input_width: 640
+    input_height: 480
+
+    # RGB 图像话题，类型：sensor_msgs/msg/Image
+    rgb_topic: realsense/color/image_raw
+
+    # 深度图话题，类型：sensor_msgs/msg/Image
+    # realsense aligned_depth: realsense/aligned_depth_to_color/image_raw
+    # realsense raw_depth    : realsense/depth/image_raw
+    depth_topic: realsense/aligned_depth_to_color/image_raw
+
+    # 推理结果话题，类型：mei_inference_msgs/msg/MeiInferenceResult
+    inference_topic: inference_results
+
+    # 相机内参话题，类型：sensor_msgs/msg/CameraInfo
+    # realsense aligned_depth: realsense/aligned_depth_to_color/camera_info
+    # realsense raw_depth    : realsense/depth/camera_info
+    # realsense color        : realsense/color/camera_info
+    # monocular              : monocular/camera_info
+    info_topic: realsense/color/camera_info
+
+    # message_filters ExactTime 同步队列大小
+    queue_size: 10

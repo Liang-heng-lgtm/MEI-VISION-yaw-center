@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>mei_inference</name>
+  <version>0.0.0</version>
+  <description>MEI Inference Package: 涵盖TensorRT和OpenVINO推理加速, 输出统一的目标检测消息。</description>
+  <maintainer email="1819442060@qq.com">StarryRiverW</maintainer>
+  <license>解释权归MEI24视觉所有, 所有权归MEI全体成员所有</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <depend>rclcpp</depend>
+  <depend>std_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>cv_bridge</depend>
+  <depend>mei_inference_msgs</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

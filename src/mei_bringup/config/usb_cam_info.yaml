@@ -1,0 +1,28 @@
+image_width: 640
+image_height: 480
+camera_name: default_cam
+camera_matrix:
+  rows: 3
+  cols: 3
+  data: [508.37013553044841, 0, 303.70538718754295, 0, 508.08971494949566, 225.19784554696164, 0, 0, 1]
+distortion_model: plumb_bob
+distortion_coefficients:
+  rows: 1
+  cols: 5
+  data: [0.13092547454617287, -0.17913681405843795, 0.00029429445087809415, -0.0037179858282004865, 0]
+rectification_matrix:
+  rows: 3
+  cols: 3
+  data: [1, 0, 0, 0, 1, 0, 0, 0, 1]
+projection_matrix:
+  rows: 3
+  cols: 4
+  data: [519.22747802734375, 0, 300.94658615944354, 0, 0, 520.64813232421875, 224.78668102844858, 0, 0, 0, 1, 0]
+binning_x: 0
+binning_y: 0
+roi:
+  x_offset: 0
+  y_offset: 0
+  height: 0
+  width: 0
+  do_rectify: false
